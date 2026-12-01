@@ -14,6 +14,14 @@ public class Main {
 
     private record KeyValuePair(String key, Integer value) {}
 
+    /*
+    this can be dropped if you do the sort in-place with a stream
+    long answer = occurencyMap.entrySet().stream()
+        .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+        .limit(3)
+        .mapToLong(e -> Long.parseLong(e.getKey()))
+        .reduce(1, (a, b) -> a * b);
+     */
     public static void processKey(String key, Integer value) {
         if (topKeyValuePairs.size() < 3) {
             topKeyValuePairs.put(key, value);
@@ -48,7 +56,6 @@ public class Main {
         }
     }
 
-    // broken for real dataset, works for example...
     static void main() {
         List<String> lines = FileHelper.loadInput(1, false);
         Map<String, Integer> occurencyMap = new HashMap<>();
