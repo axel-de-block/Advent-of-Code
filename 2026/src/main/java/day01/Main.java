@@ -10,12 +10,14 @@ import java.util.Map;
 
 public class Main {
     public static Map<String, Integer> topKeyValuePairs = new HashMap<>();
+    public static Map<String, Integer> bottomKeyValuePairs = new HashMap<>();
 
     private record KeyValuePair(String key, Integer value) {}
 
     public static void processKey(String key, Integer value) {
         if (topKeyValuePairs.size() < 3) {
             topKeyValuePairs.put(key, value);
+            bottomKeyValuePairs.put(key, value);
             return;
         }
 
@@ -28,6 +30,19 @@ public class Main {
             if (pair.value() < value) {
                 topKeyValuePairs.put(key, value);
                 topKeyValuePairs.remove(pair.key());
+                break;
+            }
+        }
+
+        List<KeyValuePair> bottomPairs = bottomKeyValuePairs.keySet().stream()
+                .map(num -> new KeyValuePair(num, bottomKeyValuePairs.get(num)))
+                .sorted(Comparator.comparing(KeyValuePair::value).reversed())
+                .toList();
+
+        for (KeyValuePair pair : bottomPairs) {
+            if (pair.value() > value) {
+                bottomKeyValuePairs.put(key, value);
+                bottomKeyValuePairs.remove(pair.key());
                 break;
             }
         }
@@ -44,7 +59,11 @@ public class Main {
 
         occurencyMap.forEach(Main::processKey);
         System.out.println(topKeyValuePairs);
-        System.out.printf("Answer: %d", topKeyValuePairs.keySet().stream()
+        System.out.printf("Answer - Part 1: %d%n", topKeyValuePairs.keySet().stream()
+                .map(num -> BigInteger.valueOf(Integer.parseInt(num)))
+                .reduce(BigInteger.ONE, BigInteger::multiply));
+        System.out.println(bottomKeyValuePairs);
+        System.out.printf("Answer - Part 2: %d%n", bottomKeyValuePairs.keySet().stream()
                 .map(num -> BigInteger.valueOf(Integer.parseInt(num)))
                 .reduce(BigInteger.ONE, BigInteger::multiply));
     }
