@@ -28,6 +28,7 @@ public class Main {
             if (pair.value() < value) {
                 topKeyValuePairs.put(key, value);
                 topKeyValuePairs.remove(pair.key());
+                break;
             }
         }
     }
