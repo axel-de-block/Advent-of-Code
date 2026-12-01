@@ -1,14 +1,14 @@
 import aoc_lube
 
 def part_one(data: list[list[list[str]]]) -> int:
-    occurence = 0
+    occurrence = 0
     
     for couple in data:
         for num in couple[1]:
             if len(num) in [2, 3, 4, 7]:
-                occurence += 1
+                occurrence += 1
     
-    return occurence
+    return occurrence
 
 # this entire thing ugs in the ugly
 # it works, but boy is she ugly
