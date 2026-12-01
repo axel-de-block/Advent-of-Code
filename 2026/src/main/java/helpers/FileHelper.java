@@ -6,7 +6,7 @@ import java.util.List;
 
 public class FileHelper {
     public static List<String> loadInput(int day) {
-        return loadInput(1, false);
+        return loadInput(day, false);
     }
 
     public  static List<String> loadInput(int day, boolean example) {
