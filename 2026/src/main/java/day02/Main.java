@@ -18,7 +18,7 @@ public class Main {
 
     private static long walkWaypoints(List<String> waypoints) {
         long totalDistance = 0L;
-        int current = 6;
+        int current = pattern.get("r"); // starting position for each walkthrough
         for (String waypoint : waypoints) {
             int target =  pattern.get(waypoint);
 
